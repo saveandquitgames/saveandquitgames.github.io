@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-time="dusk">
+<head>
+<meta charset="utf-8">
+<title>Save &amp; Quit</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Save & Quit is a tiny game studio. First game: Last Barricade, a cover shooter coming to Google Play and the browser.">
+<meta property="og:title" content="Save & Quit"><meta property="og:description" content="A tiny game studio. First game: Last Barricade, a cover shooter coming to Google Play and the browser."><meta property="og:type" content="website"><meta property="og:image" content="https://saveandquitgames.github.io/media/share.jpg"><meta property="og:url" content="https://saveandquitgames.github.io/"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Flop the floppy disk toasting a marshmallow beside the words Save & Quit"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b8395f">
+<link rel="canonical" href="https://saveandquitgames.github.io/">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="media/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#game">Skip to the game</a>
+
+<header class="hero" id="top" data-place="the campfire">
+  <svg class="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="stars" id="stars"></g>
+    <circle class="sun" cx="1010" cy="430" r="190"/>
+    <path class="h1" d="M0 560Q180 470 380 520T760 480Q960 400 1160 500T1600 450V900H0Z"/>
+    <path class="h2" d="M0 660Q240 560 520 630T1000 590Q1250 530 1600 620V900H0Z"/>
+    <g class="trees" id="trees"></g>
+    <path class="ground" d="M0 770Q400 720 800 744T1600 735V900H0Z"/>
+  </svg>
+  <div class="in">
+    <div class="words">
+      <h1>Save <br>&amp; Quit</h1>
+      <p>A tiny game studio. A level takes about two minutes, so there is always a good place to stop.</p>
+      <nav class="menu" aria-label="Main menu" id="menu"></nav>
+    </div>
+    <div class="camp"><svg id="camp" viewBox="0 0 760 640" role="img" aria-label="Flop, a teal floppy disk with a face, toasts a marshmallow at a campfire beside a sign that says Save point"></svg><p class="bubble" id="campsay" role="status" hidden></p></div>
+  </div>
+</header>
+
+<main>
+<section class="game" id="game" data-place="Last Barricade">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="in">
+    <div class="split">
+      <div class="screen"><video id="loop" muted loop playsinline preload="metadata" poster="media/last-barricade.jpg" aria-label="Gameplay from all six stages of Last Barricade"><source src="media/last-barricade.mp4" type="video/mp4"></video><button type="button" class="play" id="loopbtn" aria-label="Pause the gameplay video"></button></div>
+      <div class="about">
+        <h2><img src="media/last-barricade-logo.webp" width="943" height="326" alt="Last Barricade"></h2>
+        <p>You are Rook, and everyone else is leaving. Duck behind the sandbags, lean out, and hold the line until the last boat has gone. Then find the next wall.</p>
+        <p>It is a third-person cover shooter for Android, and it runs in a browser tab too. It isn’t out yet. The devlogs show it getting there.</p>
+        <div class="links store" id="store"></div>
+        <ul class="facts"><li><b>36</b>levels, six of them side missions</li><li><b>35</b>guns, each with its own kick</li><li><b>11</b>bosses, one of them a train</li></ul>
+      </div>
+    </div>
+    <div class="stages" id="stages" role="group" aria-label="Pick a stage to watch"></div>
+    <p class="stageline" id="stageline" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="logs" id="devlogs" data-place="the devlogs">
+  <div class="in">
+    <h2>Devlogs</h2>
+    <p class="lead">Short videos from the making of Last Barricade. Everything in them really happened.</p>
+    <ul class="shelf" id="shelf"></ul>
+    <div class="links" data-links></div>
+  </div>
+</section>
+
+<section class="flop" id="flop" data-place="Flop">
+  <div class="in">
+    <div class="pet"><p class="bubble" id="flopsay" role="status">Feed me a file.</p><button type="button" id="poke" aria-label="Poke Flop"><svg id="pet" viewBox="-20 10 460 420" aria-hidden="true"></svg></button></div>
+    <div class="feed">
+      <h2>Meet Flop</h2>
+      <p class="lead">Flop is a floppy disk from 1993 with 1.44 MB of room. He remembers everything he is given, which is why he gets full so quickly.</p>
+      <div class="files" id="files" role="group" aria-label="Files to feed Flop"></div>
+      <div class="disk"><div class="bar"><i id="used"></i></div><p><span id="space">0.00 of 1.44 MB used</span><button type="button" id="empty">Empty Flop</button></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="set" id="settings" data-place="settings">
+  <div class="in">
+    <div><h2>Settings</h2>
+      <dl id="settingsList">
+        <div><dt>Time of day</dt><dd><div class="pick" id="time" role="radiogroup" aria-label="Time of day"></div></dd></div>
+        <div><dt id="l-fire">Campfire sound</dt><dd><button type="button" role="switch" aria-checked="false" aria-labelledby="l-fire" id="s-fire"></button></dd></div>
+        <div><dt id="l-move">Moving things</dt><dd><button type="button" role="switch" aria-checked="true" aria-labelledby="l-move" id="s-move"></button></dd></div>
+        <div><dt>Platforms</dt><dd>Android and browser</dd></div>
+        <div><dt>Team size</dt><dd>Tiny</dd></div>
+      </dl>
+    </div>
+    <div class="hi"><h2>Say hi</h2><p class="lead">Bug reports, boss ideas and pictures of old floppy disks are all welcome.</p><div class="links" data-links="all"></div></div>
+  </div>
+</section>
+</main>
+
+<footer id="end" data-place="the end">
+  <div class="in"><p class="bye">That’s everything. Good place to stop.</p><button type="button" class="big" data-act="quit">Quit</button></div>
+  <div class="shore"><svg class="dawn" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="ball" cx="800" cy="230" r="170"/><path d="M0 200Q300 120 640 190T1200 170Q1420 140 1600 190V260H0Z" class="far"/><g id="trees2"></g><path d="M0 238Q500 206 900 230T1600 224V260H0Z" class="near"/></svg><p class="fine">© 2026 Save &amp; Quit. This page remembers where you stopped, on this device only.</p></div>
+</footer>
+
+<button type="button" class="pausebtn" id="pausebtn" aria-label="Open the pause menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<p class="saving" id="saving" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3h13l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path class="w" d="M7 3h8v5H7zM6 12h12v7H6z"/></svg><span>Saving</span></p>
+
+<dialog id="pause" class="box" aria-labelledby="pt"><h2 id="pt">Paused</h2><nav class="menu" aria-label="Pause menu" id="menu2"></nav></dialog>
+<dialog id="quit" class="box" aria-labelledby="qt"><h2 id="qt">Quit</h2><div class="qrow"><svg id="qflop" viewBox="-20 10 460 420" aria-hidden="true"></svg><p id="qsay" role="status">Save before you go?</p></div><div class="btns" id="qbtns"><button type="button" data-q="save">Save</button><button type="button" data-q="dont">Don’t save</button><button type="button" data-q="stay">Cancel</button></div></dialog>
+<dialog id="player" class="player" aria-label="Devlog"><video controls playsinline></video><button type="button" class="close" aria-label="Close the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></dialog>
+<script src="config.js"></script><script src="site.js"></script>
+</body>
+</html>
