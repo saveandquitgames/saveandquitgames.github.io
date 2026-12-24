@@ -1,9 +1,9 @@
 // The only file to edit when something changes. Leave a link empty ("") and the page says "opening soon" instead of linking nowhere.
 const LINKS = {
-  YouTube: "",
-  TikTok: "",
-  Instagram: "",
-  Email: ""       // for example "mailto:hello@example.com"
+  YouTube: "https://www.youtube.com/@saveandquitgames",
+  TikTok: "https://www.tiktok.com/@saveandquitgames",
+  Instagram: "https://www.instagram.com/saveandquitgames/",
+  Email: "mailto:saveandquitgames@gmail.com"
 };
 // The game's page on Google Play. Empty means the site says it is coming.
 const PLAY_STORE = "";
