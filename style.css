@@ -90,3 +90,4 @@ dialog{border:0;padding:0;color:var(--cream);max-width:none}dialog::backdrop{bac
 [data-time=morning] #menu{--title:#4a1029;background:#fff6ea;border-radius:20px;padding:10px 26px 12px;margin-left:-22px;width:fit-content}[data-time=morning] #menu .on{background:#ffc24a}
 .links.store{margin-top:20px}.links.store a{background:var(--game-t);color:var(--game);box-shadow:none}
 [data-time=morning] .pick [aria-checked=true]{background:#8a2f4a;color:#fff6ea}
+@media(max-width:820px){.words>p{max-width:22ch;text-wrap:balance}}
