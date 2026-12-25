@@ -44,7 +44,9 @@ setInterval(() => { if (still || document.hidden || mood !== 'happy') return; se
 
 /* ---------- the menu is the navigation ---------- */
 const PLACES = { game: 'Last Barricade', devlogs: 'Devlogs', flop: 'Meet Flop', settings: 'Settings' }, saved = store.get('place');
-const items = here => [...(here === 'pause' ? [['button', 'resume', 'Resume', '']] : saved && PLACES[saved] ? [['a', saved, 'Continue', PLACES[saved]]] : []), ['a', 'game', 'New game', 'Last Barricade'], ['a', 'devlogs', 'Devlogs', ''], ['a', 'flop', 'Meet Flop', ''], ['a', 'settings', 'Settings', ''], ['button', 'quit', 'Quit', '']];
+const ROWS = [['a', 'game', 'New game', 'Last Barricade'], ['a', 'devlogs', 'Devlogs', ''], ['a', 'flop', 'Meet Flop', ''], ['a', 'settings', 'Settings', ''], ['button', 'quit', 'Quit', '']];
+// Continue takes the row of the place it leads to. The menu keeps its height, so nothing on the landing moves for a returning visitor.
+const items = here => here === 'pause' ? [['button', 'resume', 'Resume', ''], ...ROWS] : PLACES[saved] ? [['a', saved, 'Continue', PLACES[saved]], ...ROWS.filter(r => r[1] !== saved)] : ROWS;
 for (const [el, here] of [[$('#menu'), 'title'], [$('#menu2'), 'pause']]) {
   el.innerHTML = items(here).map(([t, k, l, s]) => t === 'a' ? `<a href="#${k}">${l}${s ? `<small>${s}</small>` : ''}</a>` : `<button type="button" data-act="${k}">${l}</button>`).join('');
   const all = [...el.children], pick = i => all.forEach((x, j) => x.classList.toggle('on', i === j)); pick(0);
@@ -77,9 +79,9 @@ const BODY = 'M20 6H262L294 38V308Q294 320 282 320H18Q6 320 6 308V18Q6 6 18 6Z',
 const shell = c => `<svg viewBox="0 0 300 326" aria-hidden="true"><path d="${BODY}" fill="${c}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M76 8H214V82Q214 92 204 92H86Q76 92 76 82Z" fill="#e4e9ec" stroke="${K}" stroke-width="6"/><rect x="158" y="24" width="30" height="50" rx="4" fill="${c}" stroke="${K}" stroke-width="5"/><rect x="38" y="114" width="224" height="186" rx="8" fill="#fff6e3" stroke="${K}" stroke-width="6"/><circle cx="26" cy="28" r="5" fill="${K}"/></svg>`;
 $('#shelf').innerHTML = DEVLOGS.slice(0, 8).map((d, i) => `<li>${d.video ? `<button type="button" data-i="${i}">${shell(COLOURS[i % 4])}<span class="lab"><img src="${esc(d.cover)}" alt="" loading="lazy"><b>${esc(d.title)}</b></span></button>` : `<div>${shell(COLOURS[i % 4])}<span class="lab"><b>${esc(d.title)}</b><i>Still being written</i></span></div>`}</li>`).join('');
 const pv = $('#player video'); $('#shelf').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = DEVLOGS[+b.dataset.i]; if (/^https:/.test(d.video)) { open(d.video, '_blank', 'noopener'); return; } pv.src = d.video; pv.poster = d.cover; $('#player').showModal(); pv.play().catch(() => { }); }; $('#player').addEventListener('close', () => { pv.pause(); pv.removeAttribute('src'); pv.load(); }); $('.close').onclick = () => $('#player').close();
-for (const el of $$('[data-links]')) el.innerHTML = Object.entries(LINKS).filter(([n]) => el.dataset.links === 'all' || n !== 'Email').map(([n, u]) => u ? `<a href="${esc(u)}"${/^http/.test(u) ? ' rel="me noopener"' : ''}>${n}</a>` : `<span>${n}<small>opening soon</small></span>`).join('');
+for (const el of $$('[data-links]')) el.innerHTML = Object.entries(LINKS).filter(([n]) => el.dataset.links === 'all' || n !== 'Email').map(([n, u]) => u ? `<a href="${esc(u)}"${/^http/.test(u) ? ` target="_blank" rel="me noopener" aria-label="${n} (opens in a new tab)"` : ''}>${n}</a>` : `<span>${n}<small>opening soon</small></span>`).join('');
 
-$('#store').innerHTML = PLAY_STORE ? `<a href="${esc(PLAY_STORE)}">Get it on Google Play</a>` : '<span>Coming to Google Play</span>';
+$('#store').innerHTML = PLAY_STORE ? `<a href="${esc(PLAY_STORE)}" target="_blank" rel="noopener" aria-label="Get it on Google Play (opens in a new tab)">Get it on Google Play</a>` : '<span>Coming to Google Play</span>';
 
 /* ---------- feeding Flop ---------- */
 const FILES = [['cake.bmp', .21, 'cheer', 'Tastes like pixels.'], ['final_FINAL_v7.zip', .4, 'shock', 'There are six more in here.'], ['bug_report.txt', .08, 'sad', '“It only happens on Tuesdays.”'], ['one_more_go.sav', .32, 'cheer', 'It’s two in the morning.'], ['nice_comment.txt', .01, 'cheer', 'I’m keeping this one.'], ['patch_notes.doc', .12, 'happy', 'Fixed one thing. Broke two.']];

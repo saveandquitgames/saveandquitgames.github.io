@@ -3,6 +3,7 @@ const LINKS = {
   YouTube: "https://www.youtube.com/@saveandquitgames",
   TikTok: "https://www.tiktok.com/@saveandquitgames",
   Instagram: "https://www.instagram.com/saveandquitgames/",
+  X: "https://x.com/saveandquitgame",
   Email: "mailto:saveandquitgames@gmail.com"
 };
 // The game's page on Google Play. Empty means the site says it is coming.
